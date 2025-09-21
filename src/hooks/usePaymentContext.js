@@ -12,23 +12,22 @@ export function usePaymentContext() {
     if (isLoading) throw new Error("wallet is loading");
     
     const baseClient = axios.create({
-        baseURL: "https://payments.vistara.dev",
-        headers: {
-            "Content-Type": "application/json",
-        },
+      baseURL: "https://payments.vistara.dev",
+      headers: {
+        "Content-Type": "application/json",
+      },
     });
     
     const apiClient = withPaymentInterceptor(baseClient, walletClient);
-    const response = await apiClient.post("/api/payment", { amount: "$2.99" });
+    const response = await apiClient.post("/api/payment", { amount: "$0.001" });
     const paymentResponse = response.config.headers["X-PAYMENT"];
     
     if (!paymentResponse) throw new Error("payment response is absent");
-    
     const decoded = decodeXPaymentResponse(paymentResponse);
     console.log(`decoded payment response: ${JSON.stringify(decoded)}`);
     
     return decoded;
-  }, [walletClient, isError, isLoading]);
+  }, [walletClient]);
 
   return { createSession };
 }

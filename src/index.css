@@ -2,58 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  :root {
-    --color-bg: 210 20% 95%;
-    --color-text: 210 20% 10%;
-    --color-muted: 210 20% 60%;
-    --color-accent: 280 70% 50%;
-    --color-primary: 180 70% 40%;
-    --color-surface: 0 0% 100%;
-  }
-  
-  body {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: hsl(var(--color-bg));
-    color: hsl(var(--color-text));
-    line-height: 1.6;
-  }
+:root {
+  --color-bg: hsl(210, 20%, 95%);
+  --color-text: hsl(210, 20%, 10%);
+  --color-muted: hsl(210, 20%, 60%);
+  --color-accent: hsl(280, 70%, 50%);
+  --color-primary: hsl(180, 70%, 40%);
+  --color-surface: hsl(0, 0%, 100%);
 }
 
-@layer components {
-  .frame-container {
-    @apply max-w-full px-4 py-6 min-h-screen bg-bg;
-  }
-  
-  .action-card {
-    @apply bg-surface rounded-lg p-4 shadow-card border border-gray-200 transition-all duration-200 ease-in-out;
-  }
-  
-  .action-card:hover {
-    @apply transform scale-105 shadow-lg;
-  }
-  
-  .action-card.active {
-    @apply border-primary bg-primary/5;
-  }
-  
-  .log-button {
-    @apply px-4 py-2 rounded-md font-medium transition-all duration-200 ease-in-out text-sm;
-  }
-  
-  .log-button.water {
-    @apply bg-blue-100 text-blue-700 hover:bg-blue-200;
-  }
-  
-  .log-button.steps {
-    @apply bg-green-100 text-green-700 hover:bg-green-200;
-  }
-  
-  .log-button.mood {
-    @apply bg-purple-100 text-purple-700 hover:bg-purple-200;
-  }
-  
-  .daily-tip-card {
-    @apply bg-gradient-to-r from-primary/10 to-accent/10 rounded-lg p-6 border border-primary/20;
-  }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  margin: 0;
+  padding: 0;
+}
+
+.transition-base {
+  transition-duration: 200ms;
+  transition-timing-function: ease-in-out;
+}
+
+.transition-fast {
+  transition-duration: 100ms;
+  transition-timing-function: ease-in-out;
 }
